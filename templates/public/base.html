@@ -45,13 +45,6 @@
         MW<span>FiT</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"
-        aria-controls="navLinks">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
       <nav class="nav-links" id="navLinks">
         <a href="{% url 'public_website:home' %}">Home</a>
         <a href="{% url 'public_website:about' %}">About</a>
@@ -61,12 +54,23 @@
         <a href="{% url 'memberships:membership_list' %}">Membership</a>
         <a href="{% url 'contact:contact' %}">Contact</a>
         <a href="{% url 'enrollments:join_now' %}" class="nav-cta">Join Now</a>
+      </nav>
+      
+      <div class="nav-actions">
         <!-- Theme Toggle -->
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode"
           title="Switch to light mode">
           <span class="theme-icon" id="themeIcon">☀</span>
         </button>
-      </nav>
+
+        <!-- Hamburger -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
