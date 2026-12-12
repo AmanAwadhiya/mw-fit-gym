@@ -8,7 +8,7 @@ from .forms import EnrollmentForm
 from .models import Enrollment
 
 
-@login_required
+# @login_required
 def join_now(request):
     if request.method == "POST":
         form = EnrollmentForm(request.POST)
