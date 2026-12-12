@@ -1,0 +1,37 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<section class="fitness-detail-section">
+    <div class="fitness-container">
+        <a href="{% url 'fitness_benefits:benefit_list' %}">← Back to Fitness Benefits</a>
+
+        <div class="fitness-detail">
+            {% if benefit.image %}
+            <img src="{{ benefit.image.url }}" alt="{{ benefit.title }}">
+            {% endif %}
+
+            <span>{{ benefit.category.name }}</span>
+            <h1>{{ benefit.title }}</h1>
+            <p>{{ benefit.short_description }}</p>
+            <div class="fitness-article-content">
+                {{ benefit.content|linebreaks }}
+            </div>
+        </div>
+
+        {% if related_benefits %}
+        <h2>Related Benefits</h2>
+        <div class="fitness-grid">
+            {% for item in related_benefits %}
+            <article class="fitness-card">
+                <div class="fitness-card-content">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.short_description }}</p>
+                    <a href="{% url 'fitness_benefits:benefit_detail' item.slug %}">Read More →</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

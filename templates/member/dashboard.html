@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | M&WFiT</title>
+</head>
+
+<body>
+    <main>
+        <h1>Welcome, {{ request.user.get_full_name|default:request.user.username }}</h1>
+        <p>Role: {{ profile.get_role_display }}</p>
+        <p>Branch: {{ branch.name }}</p>
+        <p>Branch Code: {{ branch.branch_code }}</p>
+        <p>Designation: {{ profile.designation|default:"Not specified" }}</p>
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </main>
+</body>
+
+</html>

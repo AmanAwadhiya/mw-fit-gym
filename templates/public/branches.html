@@ -1,0 +1,78 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Our Branches | M&WFiT Gym{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/branches.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="branch-hero">
+    <div class="container">
+        <span class="section-tag">FIND YOUR FITNESS SPACE</span>
+        <h1>OUR <span>GYM BRANCHES.</span></h1>
+        <p>Find an M&WFiT location near you and take the next step in your fitness journey.</p>
+    </div>
+</section>
+
+<section class="branch-section section-padding">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">OUR LOCATIONS</span>
+            <h2>TRAIN AT <span>M&WFiT.</span></h2>
+        </div>
+
+        {% if branches %}
+        <div class="branch-grid">
+            {% for branch in branches %}
+            <article class="branch-card">
+                {% if branch.image_url %}
+                <div class="branch-image">
+                    <img src="{{ branch.image_url }}" alt="{{ branch.name }}" loading="lazy">
+                </div>
+                {% else %}
+                <div class="branch-image branch-image-placeholder">
+                    <span>M&WFiT</span>
+                </div>
+                {% endif %}
+
+                <div class="branch-content">
+                    <span class="branch-location">{{ branch.city }}, {{ branch.state }}</span>
+                    <h3>{{ branch.name }}</h3>
+                    <p class="branch-address">{{ branch.full_address }}</p>
+
+                    {% if branch.opening_time and branch.closing_time %}
+                    <p class="branch-timing">
+                        <strong>Hours:</strong>
+                        {{ branch.opening_time|time:"g:i A" }} – {{ branch.closing_time|time:"g:i A" }}
+                    </p>
+                    {% endif %}
+
+                    <p class="branch-phone">
+                        <strong>Phone:</strong> {{ branch.phone }}
+                    </p>
+
+                    <div class="branch-facilities">
+                        {% for facility in branch.facility_list|slice:":3" %}
+                        <span>{{ facility }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="branch-actions">
+                        <a href="{% url 'branches:branch_detail' branch.slug %}" class="btn btn-primary">View Details</a>
+                        <a href="{{ branch.maps_url }}" target="_blank" rel="noopener noreferrer" class="map-link">Get Directions ↗</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-branches">
+            <h3>Branches coming soon!</h3>
+            <p>We are working on bringing M&WFiT closer to you.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

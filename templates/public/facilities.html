@@ -1,0 +1,49 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="facilities-section">
+    <div class="facilities-header">
+        <h1>Our Gym Facilities</h1>
+        <p>Everything you need for a better fitness journey.</p>
+    </div>
+
+    <form method="get" class="facility-filter">
+        <select name="branch" onchange="this.form.submit()">
+            <option value="">All Branches</option>
+            {% for branch in branches %}
+                <option value="{{ branch.slug }}"
+                    {% if selected_branch == branch.slug %}selected{% endif %}>
+                    {{ branch.name }} - {{ branch.city }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <div class="facilities-grid">
+        {% for facility in facilities %}
+            <article class="facility-card">
+                {% if facility.image %}
+                    <img src="{{ facility.image.url }}"
+                         alt="{{ facility.name }}">
+                {% else %}
+                    <div class="facility-placeholder">
+                        <span>No Image Available</span>
+                    </div>
+                {% endif %}
+
+                <div class="facility-content">
+                    <h3>{{ facility.name }}</h3>
+                    <p>{{ facility.description|truncatewords:25 }}</p>
+
+                    <a href="{% url 'facilities:facility_detail' facility.slug %}">
+                        Explore Facility
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <p>No facilities available at the moment.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

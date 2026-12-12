@@ -1,0 +1,191 @@
+/* Chrome Date Picker - Dark Mode */
+[data-theme="dark"] input[type="date"],
+:root:not([data-theme="light"]) input[type="date"] {
+    color-scheme: dark;
+    color: var(--input-text);
+}
+
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+:root:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* Light Mode */
+[data-theme="light"] input[type="date"] {
+    color-scheme: light;
+}
+
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0);
+    opacity: 1;
+}
+
+.join-section {
+    background: var(--background);
+    color: var(--text);
+    padding: 80px 20px;
+    min-height: 100vh;
+}
+
+.join-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.join-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-tag {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.join-heading h1 {
+    font-size: 42px;
+    font-weight: 900;
+    margin: 15px 0;
+    color: var(--text);
+}
+
+.join-heading h1 span {
+    color: var(--primary);
+}
+
+.join-heading p,
+.form-card p {
+    color: var(--text-muted);
+}
+
+.form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.form-card h2 {
+    font-size: 21px;
+    margin: 0 0 10px;
+    color: var(--text);
+}
+
+.form-card h2::first-letter {
+    color: var(--primary);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-control,
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--input-text);
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-control:focus,
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+}
+
+.form-group select option {
+    background: var(--input-bg);
+    color: var(--input-text);
+}
+
+.errorlist {
+    color: #ff7777;
+    font-size: 13px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.form-errors,
+.alert {
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    background: #49251c;
+}
+
+.join-submit {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.join-submit p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.join-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 16px 35px;
+    border-radius: 6px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.join-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    .join-section {
+        padding: 50px 15px;
+    }
+
+    .join-heading h1 {
+        font-size: 30px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 22px 16px;
+    }
+
+    .join-btn {
+        width: 100%;
+    }
+}

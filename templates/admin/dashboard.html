@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Owner Dashboard | M&WFiT</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <div class="dashboard-card">
+            <h1>Gym Owner Dashboard</h1>
+
+            <p>Welcome, {{ request.user.username }}.</p>
+
+            <p>You have full system access.</p>
+
+            <a href="/mwfit-control-portal/" class="admin-btn">
+                Open Management Admin
+            </a>
+
+            <a href="{% url 'accounts:logout' %}" class="logout-btn">
+                Logout
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>

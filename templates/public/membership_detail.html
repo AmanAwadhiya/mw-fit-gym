@@ -1,0 +1,57 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/memberships.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="membership-detail">
+
+    <h1>{{ plan.name }}</h1>
+    <p>{{ plan.description }}</p>
+
+    <h2>₹{{ plan.final_price }}</h2>
+
+    {% if plan.discount_price %}
+    <p>Original Price: <del>₹{{ plan.price }}</del></p>
+    <p>You Save: ₹{{ plan.savings }}</p>
+    {% endif %}
+
+    <p>Duration: {{ plan.get_duration_type_display }}</p>
+    <p>Validity: {{ plan.duration_days }} Days</p>
+
+    <h3>Membership Benefits</h3>
+
+    <ul>
+        {% for benefit in plan.benefit_list %}
+        <li>{{ benefit }}</li>
+        {% empty %}
+        <li>Benefits will be updated soon.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Available Branches</h3>
+
+    <ul>
+        {% for branch in plan.branches.all %}
+        <li>{{ branch }}</li>
+        {% empty %}
+        <li>Contact us for branch availability.</li>
+        {% endfor %}
+    </ul>
+    
+    <!-- Join / Enroll Button -->
+    <div class="membership-actions">
+        <a href="{% url 'enrollments:join_now' %}?plan={{ plan.slug }}"
+           class="btn-enroll">
+            Join Now <span>→</span>
+        </a>
+
+        <a href="{% url 'memberships:membership_list' %}"
+           class="btn-back">
+            Explore Other Plans
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<section class="facility-detail">
+    {% if facility.image %}
+        <img src="{{ facility.image.url }}"
+             alt="{{ facility.name }}">
+    {% endif %}
+
+    <h1>{{ facility.name }}</h1>
+    <p>{{ facility.description }}</p>
+
+    <h2>Available At</h2>
+
+    <div class="facility-branches">
+        {% for branch in facility.branches.all %}
+            {% if branch.is_active %}
+                <div class="branch-item">
+                    <h3>{{ branch.name }}</h3>
+                    <p>{{ branch.city }}, {{ branch.state }}</p>
+                    <a href="{% url 'branches:branch_detail' branch.slug %}">
+                        View Branch
+                    </a>
+                </div>
+            {% endif %}
+        {% empty %}
+            <p>This facility is not assigned to any branch yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

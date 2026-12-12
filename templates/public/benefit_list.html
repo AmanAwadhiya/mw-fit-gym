@@ -1,0 +1,176 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<section class="fitness-section">
+    <div class="fitness-container">
+        <div class="fitness-heading">
+            <span>HEALTH & WELLNESS</span>
+            <h1>Fitness Benefits</h1>
+            <p>Discover how fitness can transform your body, mind and lifestyle.</p>
+        </div>
+
+        <div class="fitness-categories">
+            <a href="{% url 'fitness_benefits:benefit_list' %}" class="category-btn">All</a>
+            {% for category in categories %}
+            <a href="?category={{ category.slug }}" class="category-btn">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if featured_benefits %}
+        <h2>Featured Benefits</h2>
+        <div class="fitness-grid">
+            {% for benefit in featured_benefits %}
+            <article class="fitness-card">
+                {% if benefit.image %}
+                <img src="{{ benefit.image.url }}" alt="{{ benefit.title }}">
+                {% endif %}
+                <div class="fitness-card-content">
+                    <span>{{ benefit.category.name }}</span>
+                    <h3>{{ benefit.title }}</h3>
+                    <p>{{ benefit.short_description }}</p>
+                    <a href="{% url 'fitness_benefits:benefit_detail' benefit.slug %}">Read More →</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <h2>Explore Fitness Benefits</h2>
+        <div class="fitness-grid">
+            {% for benefit in benefits %}
+            <article class="fitness-card">
+                {% if benefit.image %}
+                <img src="{{ benefit.image.url }}" alt="{{ benefit.title }}">
+                {% endif %}
+                <div class="fitness-card-content">
+                    <span>{{ benefit.category.name }}</span>
+                    <h3>{{ benefit.title }}</h3>
+                    <p>{{ benefit.short_description }}</p>
+                    <a href="{% url 'fitness_benefits:benefit_detail' benefit.slug %}">Read More →</a>
+                </div>
+            </article>
+            {% empty %}
+            <p>No fitness benefits available currently.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<section class="why-choose-section">
+    <div class="why-choose-container">
+        <div class="why-choose-heading">
+            <span>WHY CHOOSE US</span>
+            <h2>EVERYTHING YOU NEED TO GET STRONGER.</h2>
+            <p>The right environment, guidance and support to help you achieve your goals.</p>
+        </div>
+
+        <div class="why-choose-grid">
+            <div class="why-choose-card">
+                <div class="why-choose-icon">🏋️</div>
+                <h3>Modern Equipment</h3>
+                <p>Train with modern gym equipment designed for effective workouts.</p>
+            </div>
+
+            <div class="why-choose-card">
+                <div class="why-choose-icon">👥</div>
+                <h3>Expert Trainers</h3>
+                <p>Get guidance and support from experienced fitness professionals.</p>
+            </div>
+
+            <div class="why-choose-card">
+                <div class="why-choose-icon">📅</div>
+                <h3>Flexible Membership</h3>
+                <p>Choose membership options that match your fitness goals.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities Section -->
+<section class="facilities-section">
+    <div class="facilities-header">
+        <h1>Our Gym Facilities</h1>
+        <p>Everything you need for a better fitness journey.</p>
+    </div>
+
+    <!-- <form method="get" class="facility-filter">
+        <select name="branch" onchange="this.form.submit()">
+            <option value="">All Branches</option>
+            {% for branch in branches %}
+                <option value="{{ branch.slug }}"
+                    {% if selected_branch == branch.slug %}selected{% endif %}>
+                    {{ branch.name }} - {{ branch.city }}
+                </option>
+            {% endfor %}
+        </select>
+    </form> -->
+
+    <form method="get" class="facility-filter" id="facilityFilter">
+        <select name="branch" onchange="submitFacilityFilter(this)">
+            <option value="">All Branches</option>
+            {% for branch in branches %}
+                <option value="{{ branch.slug }}"
+                    {% if selected_branch == branch.slug %}selected{% endif %}>
+                    {{ branch.name }} - {{ branch.city }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <div class="facilities-grid">
+        {% for facility in facilities %}
+            <article class="facility-card">
+                {% if facility.image %}
+                    <img src="{{ facility.image.url }}"
+                         alt="{{ facility.name }}">
+                {% else %}
+                    <div class="facility-placeholder">
+                        <span>No Image Available</span>
+                    </div>
+                {% endif %}
+
+                <div class="facility-content">
+                    <h3>{{ facility.name }}</h3>
+                    <p>{{ facility.description|truncatewords:25 }}</p>
+
+                    <a href="{% url 'facilities:facility_detail' facility.slug %}">
+                        Explore Facility
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <p>No facilities available at the moment.</p>
+        {% endfor %}
+    </div>
+</section>
+<script>
+    // Restore scroll position before the page renders
+    (function () {
+        const savedPosition = sessionStorage.getItem("facilityScrollPosition");
+
+        if (savedPosition !== null) {
+            document.documentElement.style.scrollBehavior = "auto";
+
+            window.history.scrollRestoration = "manual";
+
+            window.scrollTo(0, Number(savedPosition));
+        }
+    })();
+
+    // Save scroll position before submitting the filter
+    function submitFacilityFilter(select) {
+        sessionStorage.setItem(
+            "facilityScrollPosition",
+            window.scrollY
+        );
+
+        select.form.submit();
+    }
+
+    // Clear saved position after restoration
+    window.addEventListener("load", function () {
+        sessionStorage.removeItem("facilityScrollPosition");
+    });
+</script>
+{% endblock %}

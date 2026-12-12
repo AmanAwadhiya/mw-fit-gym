@@ -1,0 +1,43 @@
+{% extends "public/base.html" %}
+{% load static %}
+{% block title %}Enrollment Submitted | M&WFiT{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/enrollments.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="join-section">
+    <div class="join-container">
+        <div class="form-card" style="max-width:650px;margin:60px auto;text-align:center;">
+
+            <div style="font-size:60px;color:#ff6b25;">✓</div>
+
+            <h1>THANK YOU FOR JOINING!</h1>
+
+            <p>Your membership request has been submitted successfully.</p>
+
+            <hr style="border-color:#303030;margin:25px 0;">
+
+            <h3>Enrollment Details</h3>
+
+            <p><strong>Enrollment ID:</strong> {{ enrollment.enrollment_id }}</p>
+            <p><strong>Name:</strong> {{ enrollment.full_name }}</p>
+            <p><strong>Membership:</strong> {{ enrollment.membership.name }}</p>
+            <p><strong>Branch:</strong> {{ enrollment.branch }}</p>
+            <p><strong>Start Date:</strong> {{ enrollment.start_date }}</p>
+            <p><strong>Membership Price:</strong> ₹{{ enrollment.membership_price }}</p>
+            <p><strong>Discount:</strong> ₹{{ enrollment.discount_amount }}</p>
+            <h2 style="color:#ff6b25;">Total: ₹{{ enrollment.final_amount }}</h2>
+
+            <p>Status: <strong>{{ enrollment.get_status_display }}</strong></p>
+
+            <a href="{% url 'public_website:home' %}" class="join-btn"
+                style="display:inline-block;text-decoration:none;margin-top:20px;">
+                Back to Home
+            </a>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

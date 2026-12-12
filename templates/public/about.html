@@ -1,0 +1,100 @@
+{% extends 'public/base.html' %}
+{% load static %}
+
+{% block title %}About Us | M&WFiT Gym{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+    <div class="container about-hero-content">
+        <span class="section-tag">WHO WE ARE</span>
+        <h1>MORE THAN A GYM.<br><span>A LIFESTYLE.</span></h1>
+        <p>Discover M&WFiT, where fitness meets discipline, determination, and personal growth.</p>
+        <a href="{% url 'fitness_benefits:benefit_list' %}" class="btn btn-primary">Start Your Journey</a>
+    </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="about-story section-padding">
+    <div class="container story-grid">
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000" alt="M&WFiT gym interior" loading="lazy">
+        </div>
+        <div class="story-content">
+            <span class="section-tag">OUR STORY</span>
+            <h2>BUILT FOR <span>YOUR BETTER SELF.</span></h2>
+            <p>M&WFiT is built around the belief that fitness is a lifelong journey, not a temporary goal.</p>
+            <p>We aim to provide a motivating environment where beginners and experienced athletes can train, improve their strength, and develop healthier habits.</p>
+            <p>From quality gym equipment to professional guidance, our focus is to help every member move closer to their fitness goals.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MISSION AND VISION -->
+<section class="mission-vision section-padding">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">OUR PURPOSE</span>
+            <h2>WHAT DRIVES <span>US FORWARD.</span></h2>
+        </div>
+        <div class="purpose-grid">
+            <div class="purpose-card">
+                <div class="purpose-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>{{ mission }}</p>
+            </div>
+            <div class="purpose-card">
+                <div class="purpose-icon">🚀</div>
+                <h3>Our Vision</h3>
+                <p>{{ vision }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="core-values section-padding">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">WHAT WE BELIEVE IN</span>
+            <h2>OUR CORE <span>VALUES.</span></h2>
+            <p>The principles that guide our fitness community.</p>
+        </div>
+        <div class="values-grid">
+            {% for value in values %}
+            <div class="value-card">
+                <span class="value-number">0{{ forloop.counter }}</span>
+                <h3>{{ value.title }}</h3>
+                <p>{{ value.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us section-padding">
+    <div class="container why-us-content">
+        <span class="section-tag">WHY M&WFiT</span>
+        <h2>YOUR FITNESS GOALS.<br><span>OUR PRIORITY.</span></h2>
+        <p>We believe the right environment makes a difference. Our goal is to bring together quality facilities, supportive guidance, and a motivating fitness community.</p>
+        <a href="{% url 'facilities:facility_list' %}" class="btn btn-primary">Explore Facilities</a>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="about-cta section-padding">
+    <div class="container">
+        <span class="section-tag">YOUR JOURNEY STARTS HERE</span>
+        <h2>READY TO <span>LEVEL UP?</span></h2>
+        <p>Take the first step towards a stronger, healthier version of yourself.</p>
+        <a href="{% url 'enrollments:join_now' %}" class="btn btn-primary">Join M&WFiT Today</a>
+    </div>
+</section>
+
+{% endblock %}

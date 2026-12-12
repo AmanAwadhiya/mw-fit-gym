@@ -1,0 +1,44 @@
+# Virtual environment
+.venv/
+venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# User uploads
+media/
+
+# Django logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Testing cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Django deployment
+staticfiles/
+*.sqlite3
+*.sqlite3-journal
+
+# Deployment
+.vercel/
+build/
+dist/
+
+# Python
+.coverage
+htmlcov/

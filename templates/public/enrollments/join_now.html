@@ -1,0 +1,110 @@
+{% extends "public/base.html" %}
+{% load static %}
+{% block title %}Join M&WFiT | Membership Enrollment{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/enrollments.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="join-section">
+    <div class="join-container">
+
+        <div class="join-heading">
+            <span class="section-tag">START YOUR FITNESS JOURNEY</span>
+            <h1>JOIN <span>M&WFiT</span> TODAY.</h1>
+            <p>Choose your membership and take the first step towards a stronger you.</p>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="join-form">
+            {% csrf_token %}
+
+            <div class="form-card">
+                <h2>01. Membership Details</h2>
+                <p>Select your preferred gym plan and location.</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Membership Plan *</label>
+                        {{ form.membership }}
+                        {{ form.membership.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gym Branch *</label>
+                        {{ form.branch }}
+                        {{ form.branch.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Choose Offer</label>
+                        {{ form.offer }}
+                        {{ form.offer.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Membership Start Date *</label>
+                        {{ form.start_date }}
+                        {{ form.start_date.errors }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2>02. Personal Information</h2>
+                <p>Provide your details to create your membership request.</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        {{ form.full_name }}
+                        {{ form.full_name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        {{ form.gender }}
+                        {{ form.gender.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        {{ form.date_of_birth }}
+                        {{ form.date_of_birth.errors }}
+                    </div>
+                </div>
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="join-submit">
+                <p>By submitting, you agree to our membership terms and conditions.</p>
+                <button type="submit" class="join-btn">
+                    Submit Joining Request →
+                </button>
+            </div>
+        </form>
+
+    </div>
+</section>
+{% endblock %}

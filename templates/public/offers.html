@@ -1,0 +1,52 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/offers.css' %}">
+{% endblock %}
+{% block content %}
+<section class="offers-section">
+    <div class="offers-header">
+        <span class="section-tag">SPECIAL DEALS</span>
+        <h1>Offers & Promotions</h1>
+        <p>Get started on your fitness journey with exclusive M&WFiT offers.</p>
+    </div>
+
+    <div class="offers-grid">
+        {% for offer in offers %}
+        <div class="offer-card {% if offer.is_featured %}featured{% endif %}">
+            {% if offer.is_featured %}
+            <span class="offer-badge">FEATURED OFFER</span>
+            {% endif %}
+
+            <h2>{{ offer.name }}</h2>
+            <div class="discount-value">
+                {{ offer.discount_display }}
+            </div>
+
+            <p>{{ offer.description }}</p>
+
+            {% if offer.coupon_code %}
+            <div class="coupon-code">
+                <span>Coupon Code</span>
+                <strong>{{ offer.coupon_code }}</strong>
+            </div>
+            {% endif %}
+
+            <div class="offer-validity">
+                Valid until {{ offer.valid_until|date:"d M Y" }}
+            </div>
+
+            <a href="{% url 'memberships:membership_list' %}" class="offer-btn">
+                Explore Memberships
+            </a>
+        </div>
+        {% empty %}
+        <div class="no-offers">
+            <h2>No Active Offers</h2>
+            <p>Stay tuned! Exciting fitness deals are coming soon.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

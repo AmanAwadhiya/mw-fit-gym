@@ -1,0 +1,220 @@
+/* BRANCH LISTING */
+.branch-hero,
+.branch-detail-hero {
+    padding: 100px 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.65)),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800") center/cover;
+}
+.branch-hero h1,
+.branch-detail-hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 15px 0;
+    font-weight: 900;
+    color: #ffffff;
+}
+.branch-hero h1 span,
+.section-heading h2 span,
+.branch-detail-main h2 span {
+    color: var(--primary);
+}
+.branch-hero p,
+.branch-detail-hero p {
+    max-width: 600px;
+    color: #ddd;
+}
+.branch-section {
+    background: var(--dark-light);
+}
+.branch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.branch-card {
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: .3s;
+}
+.branch-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+.branch-image {
+    height: 220px;
+    overflow: hidden;
+}
+.branch-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.branch-image-placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #292929, #111);
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 900;
+}
+.branch-content {
+    padding: 25px;
+}
+.branch-location,
+.section-tag {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+.branch-content h3 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+.branch-address,
+.branch-timing,
+.branch-phone {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+.branch-facilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+.branch-facilities span {
+    padding: 6px 10px;
+    background: var(--dark-light);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+.branch-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+.map-link,
+.back-link {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.no-branches {
+    padding: 55px 20px;
+    text-align: center;
+    background: var(--card);
+    border-radius: 8px;
+}
+.no-branches p {
+    color: var(--muted);
+}
+
+/* BRANCH DETAILS */
+.branch-detail-hero {
+    padding: 80px 0;
+}
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+}
+.branch-detail-hero p {
+    margin-bottom: 25px;
+}
+.branch-detail-section {
+    background: var(--dark-light);
+}
+.branch-detail-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+.branch-detail-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 35px;
+}
+.branch-detail-main h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 12px 0 25px;
+}
+.detail-facilities {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+.detail-facility {
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--muted);
+}
+.branch-info-card {
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.branch-info-card h3 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+.info-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+.info-item strong {
+    display: block;
+    margin-bottom: 7px;
+}
+.info-item p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+.detail-map-button {
+    display: inline-block;
+    margin-top: 22px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .branch-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .branch-grid,
+    .branch-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    .branch-hero,
+    .branch-detail-hero {
+        padding: 75px 0;
+    }
+}
+@media (max-width: 480px) {
+    .branch-content {
+        padding: 20px;
+    }
+    .detail-facilities {
+        grid-template-columns: 1fr;
+    }
+    .branch-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
