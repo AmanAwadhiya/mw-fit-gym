@@ -1,5 +1,10 @@
 {% extends "public/base.html" %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/fitness_benefits.css' %}">
+{% endblock %}
 
+{% block title %}Fitness Benefits | M&WFiT Gym{% endblock %}
 {% block content %}
 <section class="fitness-detail-section">
     <div class="fitness-container">

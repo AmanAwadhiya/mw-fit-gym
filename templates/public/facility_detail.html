@@ -1,5 +1,10 @@
 {% extends "public/base.html" %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/facilities.css' %}">
+{% endblock %}
 
+{% block title %}Our Gym Facilities | M&WFiT Gym{% endblock %}
 {% block content %}
 <section class="facility-detail">
     {% if facility.image %}

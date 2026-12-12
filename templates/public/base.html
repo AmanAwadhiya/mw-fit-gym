@@ -14,18 +14,15 @@
 
   <!-- Theme Initialization -->
   <script>
-    (function () {
-      const savedTheme = localStorage.getItem("mwfit-theme") || "dark";
-
-      document.documentElement.setAttribute("data-theme", savedTheme);
-    })();
+      (function () {
+          const savedTheme = localStorage.getItem("mwfit-theme") || "dark";
+          document.documentElement.setAttribute("data-theme", savedTheme);
+      })();
   </script>
   <link rel="stylesheet" href="{% static 'css/public/home.css' %}" />
-  <link rel="stylesheet" href="{% static 'css/public/facilities.css' %}">
-  <link rel="stylesheet" href="{% static 'css/public/fitness_benefits.css' %}">
 
   <script src="{% static 'js/public/home.js' %}" defer></script>
-  <script src="{% static 'js/public/page-transition.js' %}"></script>
+  <script src="{% static 'js/public/page-transition.js' %}" defer></script>
   {% block extra_head %}{% endblock %}
 </head>
 
@@ -55,7 +52,7 @@
         <a href="{% url 'contact:contact' %}">Contact</a>
         <a href="{% url 'enrollments:join_now' %}" class="nav-cta">Join Now</a>
       </nav>
-      
+
       <div class="nav-actions">
         <!-- Theme Toggle -->
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode"

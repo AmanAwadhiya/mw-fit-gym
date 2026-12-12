@@ -1,4 +1,9 @@
 {% extends "public/base.html" %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/public/facilities.css' %}">
+<link rel="stylesheet" href="{% static 'css/public/fitness_benefits.css' %}">
+{% endblock %}
 
 {% block content %}
 <section class="fitness-section">
