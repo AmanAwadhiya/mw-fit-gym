@@ -66,6 +66,12 @@ INSTALLED_APPS = [
     "apps.fitness_benefits",
     "apps.contact",
     "apps.enrollments",
+
+    # Third-party apps
+    # Cloudinary
+    "cloudinary",
+    "cloudinary_storage",
+
 ]
 
 MIDDLEWARE = [
@@ -174,13 +180,28 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# STORAGES = {
+#     "default": {
+#         "BACKEND": "django.core.files.storage.FileSystemStorage",
+#     },
+#     "staticfiles": {
+#         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+#     },
+# }
+
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
+}
+
+CLOUDINARY_STORAGE = {
+    "CLOUDINARY_URL": os.getenv("CLOUDINARY_URL"),
+    "SECURE": True,
+    "PREFIX": "mwfit",
 }
 
 # Default primary key field type
